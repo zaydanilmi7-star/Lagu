@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Rahasia 😂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ENVELOPE */
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(45deg, #f8d7da, #f5c6cb);
+            border: 8px solid #d63384;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: envelopeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes envelopeFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+
+        /* FLAP ENVELOPE */
+        .flap {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-bottom: 80px solid #d63384;
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+
+        /* KANCING PENGUNCI */
+        .button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #ff6b9d;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #ff1493;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .button:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        /* LETTER ISI */
+        .letter {
+            position: absolute;
+            top: 50px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            transform: rotateY(90deg);
+            transition: all 0.8s ease;
+            opacity: 0;
+            z-index: 1;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .letter.open {
+            transform: rotateY(0deg);
+            opacity: 1;
+        }
+
+        .message {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            animation: bounceIn 0.8s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* BUTTON CHOICES */
+        .choices {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            font-family: inherit;
+        }
+
+        .opose-btn {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .opose-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+        }
+
+        .learn-btn {
+            background: #4ecdc4;
+            color: white;
+        }
+
+        .learn-btn:hover {
+            background: #26de81;
+            transform: scale(1.05);
+        }
+
+        /* MOHHH EFFECT */
+        .mohhh {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: bold;
+            color: #ff6b9d;
+            text-shadow: 0 0 30px #ff1493;
+            z-index: 1000;
+            animation: mohhhPulse 0.3s infinite;
+            pointer-events: none;
+            display: none;
+        }
+
+        @keyframes mohhhPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* WANIII PIROOO */
+        .wani {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-shadow: 0 0 30px #ffc107;
+            z-index: 1000;
+            display: none;
+            animation: waniShake 0.5s infinite;
+        }
+
+        @keyframes waniShake {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            25% { transform: translate(-50%, -50%) rotate(-5deg); }
+            75% { transform: translate(-50%, -50%) rotate(5deg); }
+        }
+
+        /* EMOT PARTICLES */
+        .emots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .emot {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none;
+            animation: emotFly 2s ease-out forwards;
+        }
+
+        @keyframes emotFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--dx), var(--dy)) scale(0) rotate(720deg);
+            }
+        }
+
+        /* MESSAGE TELEPORT */
+        .message.teleport {
+            position: fixed;
+            z-index: 100;
+            animation: messageTeleport 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes messageTeleport {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.5; }
+            100% { transform: scale(1) rotate(360deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENVELOPE -->
+    <div class="envelope" id="envelope">
+        <div class="flap" id="flap"></div>
+        <button class="button" id="openBtn">🔒</button>
+        <div class="letter" id="letter">
+            <div class="message" id="message">
+                Deyyyy, budakkk... hahahahaha<br>
+                <span style="font-size: 22px; color: #666;">isok ngene po ra we?? 😂</span>
+            </div>
+            <div class="choices">
+                <button class="choice-btn opose-btn" id="oposeBtn">opose</button>
+                <button class="choice-btn learn-btn" id="learnBtn">ajari aku see</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MOHHH -->
+    <div class="mohhh" id="mohhh">MOHHH</div>
+    
+    <!-- WANIII PIROOO -->
+    <div class="wani" id="wani">WANI PIRO WEEE???</div>
+    
+    <!-- EMOT PARTICLES -->
+    <div class="emots" id="emots"></div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const openBtn = document.getElementById('openBtn');
+        const flap = document.getElementById('flap');
+        const letter = document.getElementById('letter');
+        const message = document.getElementById('message');
+        const oposeBtn = document.getElementById('oposeBtn');
+        const learnBtn = document.getElementById('learnBtn');
+        const mohhh = document.getElementById('mohhh');
+        const wani = document.getElementById('wani');
+        const emots = document.getElementById('emots');
+
+        let isOpen = false;
+
+        // 1. BUKA SURAT
+        openBtn.addEventListener('click', () => {
+            if (isOpen) return;
+            isOpen = true;
+            
+            openBtn.style.display = 'none';
+            flap.style.borderBottomColor = '#ff6b9d';
+            letter.classList.add('open');
+        });
+
+        // 2. OPOSE = TELEPORT MESSAGE
+        oposeBtn.addEventListener('click', () => {
+            message.classList.add('teleport');
+            const rect = message.getBoundingClientRect();
+            
+            setTimeout(() => {
+                const x = Math.random() * (window.innerWidth - 400) + 50;
+                const y = Math.random() * (window.innerHeight - 200) + 50;
+                message.style.position = 'fixed';
+                message.style.left = x + 'px';
+                message.style.top = y + 'px';
+                message.style.zIndex = '100';
+                message.classList.remove('teleport');
+            }, 300);
+        });
+
+        // 3. AJARI AKU = MOHHH + LAUGH EMOT + WANIII
+        learnBtn.addEventListener('click', () => {
+            // Hide choices
+            document.querySelector('.choices').style.display = 'none';
+            
+            // Show MOHHH
+            mohhh.style.display = 'block';
+            
+            // LAUGH EMOTS FLYING
+            const laughEmots = ['🤣', '🤣', '😆', '🤣', '🤪', '😜'];
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const emot = document.createElement('div');
+                    emot.className = 'emot';
+                    emot.textContent = laughEmots[Math.floor(Math.random() * laughEmots.length)];
+                    
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    const dx = (Math.random() - 0.5) * 400;
+                    const dy = -(Math.random() * 200 + 100);
+                    
+                    emot.style.left = x + 'px';
+                    emot.style.top = y + 'px';
+                    emot.style.setProperty('--dx', dx + 'px');
+                    emot.style.setProperty('--dy', dy + 'px');
+                    
+                    emots.appendChild(emot);
+                    
+                    setTimeout(() => emot.remove(), 2000);
+                }, i * 100);
+            }
+            
+            // 2 DETIK LALU WANIII PIROOO
+            setTimeout(() => {
+                mohhh.style.display = 'none';
+                wani.style.display = 'block';
+                
+                // TONGUE EMOTS
+                const tongueEmots = ['😛', '😜', '😝', '🤣', '🤪'];
+                for(let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const emot = document.createElement('div');
+                        emot.className = 'emot';
+                        emot.textContent = tongueEmots[Math.floor(Math.random() * tongueEmots.length)];
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        const dx = (Math.random() - 0.5) * 300;
+                        const dy = -(Math.random() * 150 + 50);
+                        
+                        emot.style.left = x + 'px';
+                        emot.style.top = y + 'px';
+                        emot.style.setProperty('--dx', dx + 'px');
+                        emot.style.setProperty('--dy', dy + 'px');
+                        emots.appendChild(emot);
+                        setTimeout(() => emot.remove(), 2000);
+                    }, i * 150);
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

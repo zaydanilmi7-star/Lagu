@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surat Lucu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fff8e7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Georgia', serif;
+    }
+
+    #scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #envelope-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 1s ease;
+    }
+    #envelope-wrap.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .envelope-svg {
+      cursor: pointer;
+      filter: drop-shadow(0 6px 18px #b89a6655);
+    }
+    .btn-circle {
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .envelope-svg:hover .btn-circle {
+      transform: translate(120px, 150px) scale(1.13);
+    }
+
+    #paper-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    #paper-wrap.visible { display: flex; }
+
+    #paper {
+      background: #fffde7;
+      border: 1.5px solid #e0c96a;
+      border-radius: 6px;
+      padding: 2rem 2.2rem;
+      width: 300px;
+      box-shadow: 0 4px 24px #c8b06633;
+      transform: translateY(-60px);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(.22,1,.36,1), opacity 0.5s ease;
+      font-family: 'Georgia', serif;
+      text-align: center;
+    }
+    #paper.popped {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    #paper p {
+      font-size: 1.15rem;
+      color: #4a3200;
+      line-height: 1.7;
+      font-weight: bold;
+    }
+
+    .lines { margin-bottom: 0.5rem; }
+    .line {
+      height: 1.5px;
+      background: #d4b96033;
+      margin: 0.7rem 0;
+      border-radius: 1px;
+    }
+
+    #choices {
+      display: none;
+      gap: 1.2rem;
+      flex-direction: row;
+      margin-top: 0.2rem;
+    }
+    #choices.visible { display: flex; }
+
+    .choice-btn {
+      background: #fff8dc;
+      border: 2px solid #c8a828;
+      border-radius: 30px;
+      padding: 0.55rem 1.4rem;
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      font-weight: bold;
+      color: #7a5c00;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .choice-btn:hover { background: #ffe97a; transform: scale(1.06); }
+
+    #opose-btn {
+      position: relative;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #fff9f0ee;
+      z-index: 99;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #overlay.visible { display: flex; }
+
+    #mohh {
+      font-size: 3.5rem;
+      font-weight: 900;
+      font-family: 'Georgia', serif;
+      color: #c0392b;
+      z-index: 101;
+      text-align: center;
+      transition: opacity 0.4s;
+      position: relative;
+    }
+
+    .flying-emoji {
+      position: fixed;
+      font-size: 3rem;
+      pointer-events: none;
+      animation: flyaway 2s ease-out forwards;
+      z-index: 100;
+    }
+    @keyframes flyaway {
+      0%   { opacity: 1; transform: scale(0.5) translate(0,0) rotate(0deg); }
+      60%  { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.5) translate(var(--dx), var(--dy)) rotate(var(--dr)); }
+    }
+
+    #wani-piro {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      z-index: 101;
+    }
+    #wani-piro.visible { display: flex; }
+
+    #wani-text {
+      font-size: 2.6rem;
+      font-weight: 900;
+      font-family: 'Georgia', serif;
+      color: #e67e00;
+      text-align: center;
+      animation: popIn 0.5s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.3); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    .mock-emoji {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: wiggle 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes wiggle {
+      from { transform: rotate(-12deg) scale(1); }
+      to   { transform: rotate(12deg) scale(1.1); }
+    }
+
+    #close-overlay {
+      margin-top: 2rem;
+      background: #e67e00;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: 'Georgia', serif;
+    }
+    #close-overlay:hover { background: #c0620a; }
+  </style>
+</head>
+<body>
+
+<div id="scene">
+
+  <!-- AMPLOP -->
+  <div id="envelope-wrap">
+    <svg class="envelope-svg" width="240" height="210" viewBox="0 0 240 210" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="openEnvelope()">
+      <rect x="10" y="30" width="220" height="160" rx="12" fill="#f5dfa0" stroke="#c8a828" stroke-width="2.5"/>
+      <polygon points="10,30 120,115 230,30" fill="#ffe97a" stroke="#c8a828" stroke-width="1.5"/>
+      <polygon points="10,190 90,120 10,30" fill="#fdd87a" stroke="#c8a828" stroke-width="1"/>
+      <polygon points="230,190 150,120 230,30" fill="#fdd87a" stroke="#c8a828" stroke-width="1"/>
+      <polygon points="10,190 120,115 230,190" fill="#ffe49a" stroke="#c8a828" stroke-width="1.5"/>
+
+      <g class="btn-circle" transform="translate(120,150)">
+        <circle cx="0" cy="0" r="20" fill="#c8a828" stroke="#a07800" stroke-width="2"/>
+        <circle cx="0" cy="0" r="13" fill="#ffe97a" stroke="#a07800" stroke-width="1.5"/>
+        <circle cx="-4" cy="-4" r="2.5" fill="#a07800"/>
+        <circle cx="4" cy="-4" r="2.5" fill="#a07800"/>
+        <path d="M-5 2 Q0 7 5 2" stroke="#a07800" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <text x="120" y="24" text-anchor="middle" font-size="11" fill="#a07800" font-family="Georgia,serif" font-style="italic">klik kancingnya...</text>
+    </svg>
+  </div>
+
+  <!-- KERTAS & PILIHAN -->
+  <div id="paper-wrap">
+    <div id="paper">
+      <div class="lines">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <p>Deyyyy, budakkk...<br>hahahahaha,<br>isok ngene po ra we??</p>
+      <div class="lines" style="margin-top:0.5rem">
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+    </div>
+
+    <div id="choices">
+      <button class="choice-btn" id="opose-btn" onclick="oposeClick(event)">opose</button>
+      <button class="choice-btn" onclick="ajariClick()">ajari aku see</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- OVERLAY REAKSI -->
+<div id="overlay">
+  <div id="mohh">MOHHH</div>
+  <div id="wani-piro">
+    <div id="wani-text">WANI PIRO WEEE???</div>
+    <div>
+      <span class="mock-emoji">😝</span>
+      <span class="mock-emoji" style="animation-delay:0.15s">😜</span>
+      <span class="mock-emoji" style="animation-delay:0.3s">🤪</span>
+    </div>
+    <button id="close-overlay" onclick="closeOverlay()">tutup</button>
+  </div>
+</div>
+
+<script>
+  function openEnvelope() {
+    const envWrap = document.getElementById('envelope-wrap');
+    envWrap.classList.add('fade-out');
+
+    setTimeout(() => {
+      envWrap.style.display = 'none';
+      const paperWrap = document.getElementById('paper-wrap');
+      paperWrap.classList.add('visible');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.getElementById('paper').classList.add('popped');
+        });
+      });
+
+      setTimeout(() => {
+        document.getElementById('choices').classList.add('visible');
+      }, 800);
+    }, 1000);
+  }
+
+  function oposeClick(e) {
+    const btn = document.getElementById('opose-btn');
+
+    const maxX = window.innerWidth - 130;
+    const maxY = window.innerHeight - 70;
+
+    const randX = Math.floor(Math.random() * maxX);
+    const randY = Math.floor(Math.random() * maxY);
+
+    btn.style.position = 'fixed';
+    btn.style.left = randX + 'px';
+    btn.style.top = randY + 'px';
+    btn.style.zIndex = 50;
+    btn.style.transition = 'left 0.18s, top 0.18s';
+  }
+
+  function ajariClick() {
+    const overlay = document.getElementById('overlay');
+    overlay.classList.add('visible');
+    launchEmojis();
+
+    setTimeout(() => {
+      document.getElementById('mohh').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('mohh').style.display = 'none';
+        document.getElementById('wani-piro').classList.add('visible');
+      }, 400);
+    }, 2200);
+  }
+
+  function launchEmojis() {
+    const emojis = ['😂','🤣','😂','🤣','😂','🤣','😆'];
+    const overlay = document.getElementById('overlay');
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+
+    emojis.forEach((em, i) => {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'flying-emoji';
+        el.textContent = em;
+        const angle = (i / emojis.length) * 2 * Math.PI + Math.random() * 0.5;
+        const dist = 180 + Math.random() * 120;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        const dr = (Math.random() - 0.5) * 360;
+        el.style.setProperty('--dx', dx + 'px');
+        el.style.setProperty('--dy', dy + 'px');
+        el.style.setProperty('--dr', dr + 'deg');
+        el.style.left = (cx - 24) + 'px';
+        el.style.top = (cy - 24) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2100);
+      }, i * 150);
+    });
+  }
+
+  function closeOverlay() {
+    const overlay = document.getElementById('overlay');
+    overlay.classList.remove('visible');
+
+    const wani = document.getElementById('wani-piro');
+    wani.classList.remove('visible');
+    wani.style.display = '';
+
+    const mohh = document.getElementById('mohh');
+    mohh.style.display = '';
+    mohh.style.opacity = '1';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+const color = 'merah';
+    if (color = 'merah') {
+        console.log('Warna favorit saya adalah merah');
+    } else if (color = 'biru') {
+        console.log('Warna favorit saya adalah biru');
+    } else {
+        console.log('Warna favorit saya bukan merah atau biru');
+    }
